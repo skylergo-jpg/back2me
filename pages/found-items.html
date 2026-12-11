@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Found Items | Back2Me</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.png" alt="" class="brand-logo-img" width="38" height="38">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="lost-items.html">Lost Items</a></li>
+          <li><a href="found-items.html" aria-current="page">Found Items</a></li>
+          <li><a href="report-item.html" class="nav-report-btn">Report</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Hero Section (Matches Wireframe Page 4) -->
+  <section class="hero hero--subpage" aria-labelledby="found-hero-heading">
+    <div class="hero-content">
+      <h1 id="found-hero-heading">Lost it? Give it Back2Me.</h1>
+      <p class="hero-subtitle">Found Items</p>
+    </div>
+  </section>
+
+  <!-- Main Content: Categories & Found Items -->
+  <main class="container">
+    <section class="section-block" aria-labelledby="found-categories-heading"> 
+      <br>
+      <h2 id="found-categories-heading" class="section-heading">Categories</h2>
+
+      <!-- Pure CSS Radio Filters (All selected by default) -->
+      <input type="radio" name="found-category" id="cat-all" class="filter-radio" checked>
+      <input type="radio" name="found-category" id="cat-ids" class="filter-radio">
+      <input type="radio" name="found-category" id="cat-wallets" class="filter-radio">
+      <input type="radio" name="found-category" id="cat-electronics" class="filter-radio">
+      <input type="radio" name="found-category" id="cat-bags" class="filter-radio">
+      <input type="radio" name="found-category" id="cat-keys" class="filter-radio">
+
+      <!-- Category Navigation Boxes -->
+      <div class="category-grid" role="group" aria-label="Filter found items by category">
+        <label for="cat-all" class="category-tab" tabindex="0">All</label>
+        <label for="cat-ids" class="category-tab" tabindex="0">IDs</label>
+        <label for="cat-wallets" class="category-tab" tabindex="0">Wallets</label>
+        <label for="cat-electronics" class="category-tab" tabindex="0">Electronics</label>
+        <label for="cat-bags" class="category-tab" tabindex="0">Bags</label>
+        <label for="cat-keys" class="category-tab" tabindex="0">Keys</label>
+      </div>
+
+      <!-- Bottom Section – Found Items -->
+      <h2 class="section-heading">Found Items</h2>
+
+      <div class="items-grid">
+        <!-- Found Item 1: IDs -->
+        <article class="item-card" data-category="ids">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample university ID lanyard found near CCIS Building">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <rect x="95" y="45" width="130" height="85" rx="8" fill="#1e3a8a"/>
+              <rect x="110" y="62" width="38" height="46" rx="4" fill="#93c5fd"/>
+              <rect x="158" y="66" width="52" height="10" rx="3" fill="#ffffff"/>
+              <rect x="158" y="84" width="40" height="8" rx="3" fill="#bfdbfe"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">IDs</span>
+            </div>
+            <h3 class="item-title">Student ID Lace &amp; Card Holder</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 9, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> CCIS Building Lobby</p>
+          </div>
+        </article>
+
+        <!-- Found Item 2: Wallets -->
+        <article class="item-card" data-category="wallets">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample charcoal bifold wallet">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <rect x="85" y="55" width="150" height="90" rx="12" fill="#4b5563"/>
+              <line x1="85" y1="82" x2="235" y2="82" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 4"/>
+              <circle cx="210" cy="100" r="6" fill="#d1d5db"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">Wallets</span>
+            </div>
+            <h3 class="item-title">Charcoal Bifold Wallet</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 10, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> University Library 2nd Floor</p>
+          </div>
+        </article>
+
+        <!-- Found Item 3: Electronics -->
+        <article class="item-card" data-category="electronics">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample wireless earbuds charging case">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <rect x="115" y="52" width="90" height="96" rx="22" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
+              <line x1="115" y1="88" x2="205" y2="88" stroke="#1e3a8a" stroke-width="3"/>
+              <circle cx="160" cy="106" r="4" fill="#3b82f6"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">Electronics</span>
+            </div>
+            <h3 class="item-title">White Wireless Earbuds Case</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 10, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> Main Canteen Table 4</p>
+          </div>
+        </article>
+
+        <!-- Found Item 4: Keys -->
+        <article class="item-card" data-category="keys">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample set of three keys with blue tag">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <circle cx="135" cy="85" r="22" fill="none" stroke="#1e3a8a" stroke-width="5"/>
+              <rect x="153" y="81" width="58" height="8" rx="3" fill="#1e3a8a"/>
+              <rect x="188" y="89" width="8" height="14" fill="#1e3a8a"/>
+              <rect x="201" y="89" width="8" height="10" fill="#1e3a8a"/>
+              <rect x="92" y="102" width="38" height="22" rx="6" fill="#3b82f6"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">Keys</span>
+            </div>
+            <h3 class="item-title">Keyring with 3 Keys &amp; Blue Tag</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 11, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> Gymnasium Bleachers</p>
+          </div>
+        </article>
+
+        <!-- Found Item 5: Bags -->
+        <article class="item-card" data-category="bags">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample gray padded laptop sleeve">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <rect x="75" y="58" width="170" height="92" rx="10" fill="#6b7280"/>
+              <rect x="92" y="75" width="136" height="58" rx="6" fill="#9ca3af"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">Bags</span>
+            </div>
+            <h3 class="item-title">Gray 14-Inch Padded Laptop Sleeve</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 8, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> CED Reading Lounge</p>
+          </div>
+        </article>
+
+        <!-- Found Item 6: Electronics -->
+        <article class="item-card" data-category="electronics">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample white USB-C laptop power adapter">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <rect x="115" y="62" width="76" height="76" rx="12" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
+              <rect x="191" y="84" width="22" height="10" fill="#9ca3af"/>
+              <rect x="191" y="106" width="22" height="10" fill="#9ca3af"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">Electronics</span>
+            </div>
+            <h3 class="item-title">White 65W USB-C Power Charger</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 9, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> Science Complex Room 102</p>
+          </div>
+        </article>
+
+        <!-- Found Item 7: IDs -->
+        <article class="item-card" data-category="ids">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample library borrower pass card">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <rect x="92" y="52" width="136" height="96" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="4"/>
+              <rect x="108" y="68" width="104" height="16" rx="3" fill="#1e3a8a"/>
+              <rect x="108" y="96" width="72" height="10" rx="3" fill="#93c5fd"/>
+              <rect x="108" y="114" width="54" height="10" rx="3" fill="#93c5fd"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">IDs</span>
+            </div>
+            <h3 class="item-title">Visitor &amp; Library Access Pass</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 10, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> Main Gate Guardhouse</p>
+          </div>
+        </article>
+
+        <!-- Found Item 8: Keys -->
+        <article class="item-card" data-category="keys">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample motorcycle key with black rubber fob">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <rect x="100" y="76" width="44" height="48" rx="10" fill="#111827"/>
+              <rect x="144" y="95" width="74" height="10" rx="3" fill="#6b7280"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-found">Found</span>
+              <span class="badge-category">Keys</span>
+            </div>
+            <h3 class="item-title">Single Key with Black Rubber Grip</h3>
+            <p class="item-detail"><strong>Date Found:</strong> December 11, 2026</p>
+            <p class="item-detail"><strong>Location Found:</strong> Covered Parking Area B</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Footer Indicator at Bottom of Listings -->
+      <p class="listings-end">End</p>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="lost-items.html">Lost Items</a>
+        <a href="found-items.html">Found Items</a>
+        <a href="report-item.html">Report</a>
+      </div>
+      <p>
+        Notice: Back2Me is a hypothetical student project for ITE 10 and is not an official Caraga State University service. All listings shown are sample content for demonstration only.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

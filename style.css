@@ -1,0 +1,710 @@
+/* ==========================================================================
+   Back2Me Stylesheet (External CSS - Zero JavaScript)
+   Color Palette:
+   - Deep Blue:  #1E3A8A
+   - Sky Blue:   #3B82F6
+   - White:      #FFFFFF
+   - Light Gray: #F3F4F6
+   ========================================================================== */
+
+:root {
+  --deep-blue: #14291e;        /* Deep Forest Charcoal for headings, hero, and active tabs */
+  --deep-blue-dark: #0d1c14;   /* Hover dark shade */
+  --sky-blue: #ea580c;         /* Loud Tangerine Orange for Report CTA & focus outlines */
+  --sky-blue-light: #e2ede6;   /* Soft Sage Mist for hover surfaces & secondary cards */
+  --white: #ffffff;
+  --light-gray: #f5f9f6;       /* Soft Mint Cream page background */
+  --border-gray: #cbd5ce;
+  --text-dark: #14291e;
+  --text-muted: #47554d;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 2px 6px rgba(20, 41, 30, 0.06);
+  --shadow-md: 0 6px 16px rgba(20, 41, 30, 0.12);
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--light-gray);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keyboard Accessibility Focus Styles */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+label:focus-visible {
+  outline: 3px solid var(--sky-blue);
+  outline-offset: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#tutorial-heading {
+  scroll-margin-top: 90px; /* Prevents the sticky header from covering the heading */
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ==========================================================================
+   1. Dark Green Header & Loud Contrast Navigation Buttons
+   ========================================================================== */
+.site-header {
+  background-color: #14291e; /* Deep Forest Green */
+  border-bottom: 3px solid #ea580c; /* Loud Orange accent strip */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: #ea580c; /* Loud Orange icon badge */
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  height: 54px; /* Adjust between 48px and 64px to match your preference */
+  width: auto;  /* Keeps the wide logo proportions without squishing */
+  object-fit: contain;
+  display: block;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* Standard Navigation Links on Dark Green Header */
+.main-nav a {
+  display: inline-block;
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #f5f9f6;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.main-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Active Page Indicator (High-Contrast Bright Mint) */
+.main-nav a[aria-current="page"] {
+  background-color: #e2ede6;
+  color: #14291e;
+  font-weight: 700;
+}
+
+/* Loud Tangerine Orange CTA Button for "Report" */
+.main-nav a.nav-report-btn {
+  background-color: #ea580c;
+  color: #ffffff;
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 800;
+  margin-left: 0.35rem;
+  border: 2px solid #fb923c;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+}
+
+.main-nav a.nav-report-btn:hover {
+  background-color: #f97316;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.main-nav a.nav-report-btn[aria-current="page"] {
+  background-color: #ffffff;
+  color: #c2410c;
+  border-color: #ea580c;
+}
+
+/* ==========================================================================
+   2. Hero Section (Matches Wireframe Pages 1, 2, 4)
+   ========================================================================== */
+.hero {
+  position: relative;
+  background-color: var(--deep-blue); /* Fallback color while image loads */
+  background-image:
+    linear-gradient(rgba(20, 41, 30, 0.72), rgba(20, 41, 30, 0.78)),
+    url("images/building.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--white);
+  text-align: center;
+  padding: 5rem 1.25rem;
+}
+
+.hero--subpage {
+  padding: 3.5rem 1.25rem;
+}
+
+.hero-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #dbeafe;
+  letter-spacing: 0.01em;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+  background-color: var(--white);
+  color: var(--deep-blue);
+}
+
+.btn-primary:hover {
+  background-color: #eff6ff;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.btn-submit {
+  background-color: var(--deep-blue);
+  color: var(--white);
+}
+
+.btn-submit:hover {
+  background-color: var(--deep-blue-dark);
+}
+
+.hero-help-text {
+  font-size: 0.9rem;
+  color: #e0e7ff;
+  margin-top: 0.5rem;
+}
+
+.hero-help-link {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-help-link:hover {
+  color: #93c5fd;
+}
+
+/* ==========================================================================
+   3. Main Sections & Category Filter Bar (Matches Wireframes)
+   ========================================================================== */
+main {
+  flex: 1;
+  padding: 2.25rem 0 3rem;
+}
+
+.section-block {
+  margin-bottom: 2.5rem;
+}
+
+.section-heading {
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--deep-blue);
+  margin-bottom: 1rem;
+}
+
+/* Hide radio inputs visually while keeping keyboard accessibility */
+.filter-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Category Navigation Boxes (Wireframe Page 2 & Page 4) */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 2.25rem;
+}
+
+.category-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 0.85rem 0.75rem;
+  background-color: var(--white);
+  border: 2px solid var(--border-gray);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.category-tab:hover {
+  border-color: var(--sky-blue);
+  color: var(--deep-blue);
+}
+
+/* Active Category Tab Highlighting (Pure CSS) */
+#cat-all:checked ~ .category-grid label[for="cat-all"],
+#cat-ids:checked ~ .category-grid label[for="cat-ids"],
+#cat-wallets:checked ~ .category-grid label[for="cat-wallets"],
+#cat-electronics:checked ~ .category-grid label[for="cat-electronics"],
+#cat-bags:checked ~ .category-grid label[for="cat-bags"],
+#cat-keys:checked ~ .category-grid label[for="cat-keys"] {
+  background-color: var(--deep-blue);
+  border-color: var(--deep-blue);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   4. Item Card Grid (4 Columns on Desktop, Matches Wireframe)
+   ========================================================================== */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.item-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.item-figure {
+  background-color: #e5e7eb;
+  border-bottom: 1px solid var(--border-gray);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.item-figure svg,
+.item-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.item-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.badge-status {
+  display: inline-block;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge-lost {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-found {
+  background-color: #dbeafe;
+  color: var(--deep-blue);
+}
+
+.badge-category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.item-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.item-detail {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.item-detail strong {
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
+   5. Pure-CSS Category Filtering Logic
+   ========================================================================== */
+#cat-ids:checked ~ .items-grid .item-card:not([data-category="ids"]),
+#cat-wallets:checked ~ .items-grid .item-card:not([data-category="wallets"]),
+#cat-electronics:checked ~ .items-grid .item-card:not([data-category="electronics"]),
+#cat-bags:checked ~ .items-grid .item-card:not([data-category="bags"]),
+#cat-keys:checked ~ .items-grid .item-card:not([data-category="keys"]) {
+  display: none;
+}
+
+/* End Marker at Bottom of Listings (Matches Wireframe Pages 3 & 5) */
+.listings-end {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+}
+
+/* ==========================================================================
+   6. Help Page & Contact Page Cards / Forms / Tables
+   ========================================================================== */
+.content-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.panel-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-gray);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-card h2 {
+  font-size: 1.25rem;
+  color: var(--deep-blue);
+  margin-bottom: 0.75rem;
+}
+
+.panel-card h3 {
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin: 1rem 0 0.4rem;
+}
+
+.step-list {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.tutorial-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--deep-blue);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Form Controls */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+  color: var(--text-dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-gray);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.95rem;
+  background-color: var(--white);
+}
+
+.form-control:focus {
+  border-color: var(--deep-blue);
+}
+
+.form-notice {
+  background-color: var(--sky-blue-light);
+  border-left: 4px solid var(--deep-blue);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+}
+
+/* Contact Table */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 0.75rem;
+}
+
+.contact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.contact-table th,
+.contact-table td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+.contact-table th {
+  background-color: var(--light-gray);
+  color: var(--deep-blue);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   7. Site Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-gray);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--deep-blue);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.btn-accent {
+  background-color: var(--sky-blue);
+  color: var(--white);
+  border-color: var(--sky-blue);
+}
+
+.btn-accent:hover {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Blue Report CTA Button in Header */
+.main-nav a.nav-report-btn {
+  background-color: var(--deep-blue);
+  color: var(--white);
+  padding: 0.5rem 1.15rem;
+  border-radius: 8px;
+  font-weight: 700;
+  margin-left: 0.35rem;
+  border: 2px solid var(--deep-blue);
+}
+
+.main-nav a.nav-report-btn:hover {
+  background-color: var(--deep-blue-dark);
+  border-color: var(--deep-blue-dark);
+  color: var(--white);
+}
+
+.main-nav a.nav-report-btn[aria-current="page"] {
+  background-color: var(--sky-blue-light);
+  color: var(--deep-blue);
+  border-color: var(--deep-blue);
+}
+
+/* ==========================================================================
+   8. Responsive Breakpoints (Tablet 768px & Mobile 375px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tutorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    padding: 0.85rem 0;
+  }
+
+  .main-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .content-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}

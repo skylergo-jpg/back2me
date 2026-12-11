@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost Items | Back2Me</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.png" alt="" class="brand-logo-img" width="38" height="38">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="lost-items.html" aria-current="page">Lost Items</a></li>
+          <li><a href="found-items.html">Found Items</a></li>
+          <li><a href="report-item.html" class="nav-report-btn">Report</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section (Matches Wireframe Page 2) -->
+  <section class="hero hero--subpage" aria-labelledby="lost-hero-heading">
+    <div class="hero-content">
+      <h1 id="lost-hero-heading">Lost it? Give it Back2Me.</h1>
+      <p class="hero-subtitle">Lost Items</p>
+    </div>
+  </section>
+
+  <!-- Main Content: Categories & Lost Items -->
+  <main class="container">
+    <section class="section-block" aria-labelledby="categories-heading">
+      <br>
+      <h2 id="categories-heading" class="section-heading">Categories</h2>
+
+      <!-- Pure CSS Radio Filters (All selected by default) -->
+      <input type="radio" name="lost-category" id="cat-all" class="filter-radio" checked>
+      <input type="radio" name="lost-category" id="cat-ids" class="filter-radio">
+      <input type="radio" name="lost-category" id="cat-wallets" class="filter-radio">
+      <input type="radio" name="lost-category" id="cat-electronics" class="filter-radio">
+      <input type="radio" name="lost-category" id="cat-bags" class="filter-radio">
+      <input type="radio" name="lost-category" id="cat-keys" class="filter-radio">
+
+      <!-- Category Navigation Boxes -->
+      <div class="category-grid" role="group" aria-label="Filter lost items by category">
+        <label for="cat-all" class="category-tab" tabindex="0">All</label>
+        <label for="cat-ids" class="category-tab" tabindex="0">IDs</label>
+        <label for="cat-wallets" class="category-tab" tabindex="0">Wallets</label>
+        <label for="cat-electronics" class="category-tab" tabindex="0">Electronics</label>
+        <label for="cat-bags" class="category-tab" tabindex="0">Bags</label>
+        <label for="cat-keys" class="category-tab" tabindex="0">Keys</label>
+      </div>
+
+      <!-- Bottom Section – Lost Items -->
+      <h2 class="section-heading">Lost Items</h2>
+
+      <div class="items-grid">
+        <!-- Lost Item 1: IDs -->
+        <article class="item-card" data-category="ids">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample university ID card in clear plastic sleeve">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <rect x="105" y="40" width="110" height="120" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
+              <circle cx="160" cy="82" r="18" fill="#93c5fd"/>
+              <rect x="125" y="112" width="70" height="10" rx="3" fill="#1e3a8a"/>
+              <rect x="135" y="130" width="50" height="8" rx="3" fill="#60a5fa"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">IDs</span>
+            </div>
+            <h3 class="item-title">University Student ID (Clear Sleeve)</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 7, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> Hiraya Auditorium Entrance</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 2: Wallets -->
+        <article class="item-card" data-category="wallets">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample navy blue canvas zip pouch wallet">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <rect x="85" y="58" width="150" height="84" rx="10" fill="#1e3a8a"/>
+              <line x1="85" y1="76" x2="235" y2="76" stroke="#93c5fd" stroke-width="3"/>
+              <rect x="218" y="70" width="12" height="12" rx="2" fill="#ffffff"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Wallets</span>
+            </div>
+            <h3 class="item-title">Navy Blue Canvas Zip Wallet</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 8, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> Admin Building Walkway</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 3: Electronics -->
+        <article class="item-card" data-category="electronics">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample scientific calculator with slide cover">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <rect x="115" y="34" width="90" height="132" rx="10" fill="#374151"/>
+              <rect x="127" y="46" width="66" height="28" rx="4" fill="#a7f3d0"/>
+              <rect x="127" y="84" width="66" height="68" rx="4" fill="#6b7280"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Electronics</span>
+            </div>
+            <h3 class="item-title">Scientific Calculator (Dark Gray)</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 8, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> CEGS Lecture Room 204</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 4: Bags -->
+        <article class="item-card" data-category="bags">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample black canvas tote bag">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <path d="M130 68 C130 38, 190 38, 190 68" fill="none" stroke="#1f2937" stroke-width="6"/>
+              <rect x="105" y="68" width="110" height="96" rx="8" fill="#1f2937"/>
+              <rect x="125" y="96" width="70" height="44" rx="4" fill="#374151"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Bags</span>
+            </div>
+            <h3 class="item-title">Black Canvas Tote Bag with Notebooks</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 9, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> Main Library Study Area</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 5: Keys -->
+        <article class="item-card" data-category="keys">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample silver padlock key with yellow lanyard">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <circle cx="140" cy="88" r="20" fill="none" stroke="#4b5563" stroke-width="5"/>
+              <rect x="158" y="84" width="54" height="8" rx="3" fill="#4b5563"/>
+              <rect x="190" y="92" width="16" height="12" fill="#4b5563"/>
+              <circle cx="116" cy="112" r="14" fill="#facc15"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Keys</span>
+            </div>
+            <h3 class="item-title">Dormitory Key with Yellow Charm</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 9, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> Student Center Bench</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 6: Electronics -->
+        <article class="item-card" data-category="electronics">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample 64GB silver USB flash drive">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <rect x="105" y="78" width="84" height="44" rx="8" fill="#1e3a8a"/>
+              <rect x="189" y="86" width="28" height="28" rx="2" fill="#9ca3af"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Electronics</span>
+            </div>
+            <h3 class="item-title">64GB Blue &amp; Silver USB Flash Drive</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 10, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> CCIS Computer Lab 3</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 7: Bags -->
+        <article class="item-card" data-category="bags">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample sky blue drawstring gym sack">
+              <rect width="320" height="200" fill="#dbeafe"/>
+              <polygon points="115,52 205,52 215,158 105,158" fill="#3b82f6"/>
+              <line x1="115" y1="66" x2="205" y2="66" stroke="#1e3a8a" stroke-width="4"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Bags</span>
+            </div>
+            <h3 class="item-title">Sky Blue Drawstring PE Bag</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 10, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> University Oval Track</p>
+          </div>
+        </article>
+
+        <!-- Lost Item 8: Wallets -->
+        <article class="item-card" data-category="wallets">
+          <figure class="item-figure">
+            <svg viewBox="0 0 320 200" role="img" aria-label="Sample slim brown cardholder wallet">
+              <rect width="320" height="200" fill="#e0e7ff"/>
+              <rect x="95" y="60" width="130" height="80" rx="8" fill="#92400e"/>
+              <rect x="108" y="74" width="104" height="14" rx="3" fill="#fde68a"/>
+              <rect x="108" y="96" width="104" height="14" rx="3" fill="#fcd34d"/>
+            </svg>
+          </figure>
+          <div class="item-body">
+            <div class="item-meta-top">
+              <span class="badge-status badge-lost">Lost</span>
+              <span class="badge-category">Wallets</span>
+            </div>
+            <h3 class="item-title">Slim Brown Leather Cardholder</h3>
+            <p class="item-detail"><strong>Date Lost:</strong> December 11, 2026</p>
+            <p class="item-detail"><strong>Location Lost:</strong> Registrar Waiting Shed</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Footer Indicator at Bottom of Listings -->
+      <p class="listings-end">End</p>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="lost-items.html">Lost Items</a>
+        <a href="found-items.html">Found Items</a>
+        <a href="report-item.html">Report</a>
+      </div>
+      <p>
+        Notice: Back2Me is a hypothetical student project for ITE 10 and is not an official Caraga State University service. All listings shown are sample content for demonstration only.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Item | Back2Me</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../images/logo.png" alt="" class="brand-logo-img" width="38" height="38">
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="lost-items.html">Lost Items</a></li>
+          <li><a href="found-items.html">Found Items</a></li>
+          <li><a href="report-item.html" class="nav-report-btn" aria-current="page">Report</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero hero--subpage" aria-labelledby="report-hero-heading">
+    <div class="hero-content">
+      <h1 id="report-hero-heading">Lost it? Give it Back2Me.</h1>
+      <p class="hero-subtitle">Report a Lost or Found Item</p>
+    </div>
+
+  </section>
+
+  <!-- Main Content: Reporting Form & Guidelines -->
+  <main class="container">
+    <div class="content-grid-2">
+      <!-- Reporting Form -->
+      <section class="panel-card" aria-labelledby="report-form-heading">
+        <h2 id="report-form-heading">Item Reporting Form</h2>
+        <p class="form-notice">
+          <strong>Demonstration Notice:</strong> Back2Me is a static HTML/CSS information hub for ITE 10 without a backend database. This form demonstrates accessible inputs and browser validation only and does not store personal records[cite: 3].
+        </p>
+
+        <form action="#submitted" method="get">
+          <div class="form-group">
+            <label for="report-type">Report Type</label>
+            <select id="report-type" name="report_type" class="form-control" required>
+              <option value="">-- Select Report Type --</option>
+              <option value="lost">Lost Item Report</option>
+              <option value="found">Found Item Turn-In Notice</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-category">Item Category</label>
+            <select id="item-category" name="item_category" class="form-control" required>
+              <option value="">-- Select Category --</option>
+              <option value="ids">IDs</option>
+              <option value="wallets">Wallets</option>
+              <option value="electronics">Electronics</option>
+              <option value="bags">Bags</option>
+              <option value="keys">Keys</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input type="text" id="item-name" name="item_name" class="form-control" placeholder="e.g., Charcoal Bifold Wallet" required>
+          </div>
+
+          <div class="form-group">
+            <label for="item-date">Date Lost or Found</label>
+            <input type="date" id="item-date" name="item_date" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label for="item-location">Campus Location</label>
+            <input type="text" id="item-location" name="item_location" class="form-control" placeholder="e.g., CCIS Building Lobby" required>
+          </div>
+
+          <div class="form-group">
+            <label for="item-desc">General Description</label>
+            <textarea id="item-desc" name="item_desc" rows="4" class="form-control" placeholder="Color, brand, or visible features (do not include real ID numbers or sensitive personal details)..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="reporter-email">Sample Contact Email</label>
+            <input type="email" id="reporter-email" name="reporter_email" class="form-control" placeholder="student.sample@example.edu.ph" required>
+          </div>
+
+          <button type="submit" class="btn btn-submit">Validate Sample Report</button>
+        </form>
+      </section>
+
+      <!-- Reporting Guidelines -->
+      <section class="panel-card" aria-labelledby="guidelines-heading">
+        <h2 id="guidelines-heading">Reporting Guidelines</h2>
+        <ol class="step-list">
+          <li><strong>Check Existing Listings First:</strong> Browse the <a href="found-items.html" class="hero-help-link" style="color: var(--deep-blue);">Found Items</a> page to see if your item has already been recovered.</li>
+          <li><strong>Select the Right Category:</strong> Group the item under IDs, Wallets, Electronics, Bags, or Keys so others can recognize it quickly.</li>
+          <li><strong>Specify Date &amp; Location:</strong> Include the exact campus building, room, or walkway where the item was lost or found.</li>
+          <li><strong>Protect Personal Privacy:</strong> Never enter real student ID numbers, passwords, or private phone numbers in the description field[cite: 3].</li>
+          <li><strong>Physical Turn-In:</strong> If you found an item, please turn it over to the nearest campus security post or desk listed on the <a href="../index.html" class="hero-help-link" style="color: var(--deep-blue);">Contact</a> page.</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="lost-items.html">Lost Items</a>
+        <a href="found-items.html">Found Items</a>
+        <a href="report-item.html">Report</a>
+      </div>
+      <p>
+        Notice: Back2Me is a hypothetical student project for ITE 10 and is not an official Caraga State University service. All listings shown are sample content for demonstration only[cite: 3].
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
