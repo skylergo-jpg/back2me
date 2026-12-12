@@ -1,29 +1,29 @@
 /* ==========================================================================
-   Back2Me Stylesheet (External CSS - Zero JavaScript)
-   Color Palette:
-   - Deep Blue:  #1E3A8A
-   - Sky Blue:   #3B82F6
-   - White:      #FFFFFF
-   - Light Gray: #F3F4F6
+   Back2Me Stylesheet — Egyptian Blue, Stone Blue & Scarlet Red
    ========================================================================== */
 
+
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Finger+Paint&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Fredericka+the+Great&family=Graduate&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Finger+Paint&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Fredericka+the+Great&family=Graduate&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
 :root {
-  --deep-blue: #14291e;        /* Deep Forest Charcoal for headings, hero, and active tabs */
-  --deep-blue-dark: #0d1c14;   /* Hover dark shade */
-  --sky-blue: #ea580c;         /* Loud Tangerine Orange for Report CTA & focus outlines */
-  --sky-blue-light: #e2ede6;   /* Soft Sage Mist for hover surfaces & secondary cards */
+  --egyptian-blue: #1034a6;
+  --egyptian-deep: #0b226b;
+  --stone-blue: #5b7db1;
+  --stone-tint: #e4ebf5;
+  --stone-canvas: #f4f7fb;
+  --stone-border: #cbd6e6;
+  --scarlet-red: #c45822;
+  --scarlet-hover: #c45822;
+  --ink-dark: #0f1c3f;
+  --ink-muted: #475569;
   --white: #ffffff;
-  --light-gray: #f5f9f6;       /* Soft Mint Cream page background */
-  --border-gray: #cbd5ce;
-  --text-dark: #14291e;
-  --text-muted: #47554d;
+  --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 2px 6px rgba(20, 41, 30, 0.06);
-  --shadow-md: 0 6px 16px rgba(20, 41, 30, 0.12);
+  --shadow-subtle: 0 2px 6px rgba(15, 28, 63, 0.05);
+  --shadow-elevated: 0 8px 20px rgba(16, 52, 166, 0.1);
 }
 
-/* Reset & Base Styles */
 *,
 *::before,
 *::after {
@@ -32,14 +32,19 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--light-gray);
-  color: var(--text-dark);
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  background-color: var(--stone-canvas);
+  color: var(--ink-dark);
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 img,
@@ -53,43 +58,59 @@ a {
   text-decoration: none;
 }
 
-/* Keyboard Accessibility Focus Styles */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 label:focus-visible {
-  outline: 3px solid var(--sky-blue);
+  outline: 3px solid var(--scarlet-red);
   outline-offset: 2px;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-#tutorial-heading {
-  scroll-margin-top: 90px; /* Prevents the sticky header from covering the heading */
 }
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
 }
 
 /* ==========================================================================
-   1. Dark Green Header & Loud Contrast Navigation Buttons
+   1. Sleek Egyptian Blue Header & Navigation
    ========================================================================== */
 .site-header {
-  background-color: #14291e; /* Deep Forest Green */
-  border-bottom: 3px solid #ea580c; /* Loud Orange accent strip */
   position: sticky;
   top: 0;
   z-index: 100;
+  /* Translucent Egyptian Blue liquid glass */
+  background: linear-gradient(
+    180deg,
+    rgba(11, 93, 107, 0.82) 0%,
+    rgba(16, 16, 166, 0.72) 100%
+  );
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  /* Specular glass rim + polished shadow */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 26px rgba(9, 27, 84, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.14);
+  
+    /* Smooth slide & shadow transition */
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
 }
 
+/* Slides header seamlessly out of view when scrolling down */
+.site-header.header-hidden {
+  transform: translateY(-100%);
+  box-shadow: none;
+}
+
+/* Stronger shadow when floating over scrolled page content */
+.site-header.header-scrolled {
+  box-shadow: 0 8px 28px rgba(9, 27, 84, 0.38), 0 2px 6px rgba(0, 0, 0, 0.2);
+}
 .header-inner {
   display: flex;
   align-items: center;
@@ -98,135 +119,163 @@ html {
   gap: 1rem;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-weight: 800;
-  font-size: 1.35rem;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.brand-logo {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background-color: #ea580c; /* Loud Orange icon badge */
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
 .brand-logo-img {
-  height: 54px; /* Adjust between 48px and 64px to match your preference */
-  width: auto;  /* Keeps the wide logo proportions without squishing */
+  height: 46px;
+  width: auto;
   object-fit: contain;
-  display: block;
 }
 
 .main-nav ul {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 1.6rem;
 }
 
-/* Standard Navigation Links on Dark Green Header */
 .main-nav a {
   display: inline-block;
-  padding: 0.5rem 0.95rem;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 0.4rem 0.15rem;
+  font-weight: 500;
   font-size: 0.95rem;
-  color: #f5f9f6;
-  border: 2px solid transparent;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  color: rgba(244, 247, 251, 0.85);
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .main-nav a:hover {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  color: var(--white);
 }
 
-/* Active Page Indicator (High-Contrast Bright Mint) */
 .main-nav a[aria-current="page"] {
-  background-color: #e2ede6;
-  color: #14291e;
+  color: var(--white);
   font-weight: 700;
+  border-bottom-color: var(--scarlet-red);
 }
 
-/* Loud Tangerine Orange CTA Button for "Report" */
+/* Scarlet Red Primary Action Button in Header */
 .main-nav a.nav-report-btn {
-  background-color: #ea580c;
-  color: #ffffff;
-  padding: 0.5rem 1.25rem;
-  border-radius: 8px;
-  font-weight: 800;
-  margin-left: 0.35rem;
-  border: 2px solid #fb923c;
-  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.45);
+  background-color: var(--scarlet-red);
+  color: var(--white);
+  padding: 0.52rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  border-bottom: none;
+  margin-left: 0.4rem;
+  box-shadow: 0 2px 8px rgba(217, 38, 38, 0.35);
+  transition: background-color 0.18s ease, transform 0.15s ease;
 }
 
 .main-nav a.nav-report-btn:hover {
-  background-color: #f97316;
-  border-color: #ffffff;
-  color: #ffffff;
+  background-color: var(--scarlet-hover);
+  color: var(--white);
+  transform: translateY(-1px);
 }
 
 .main-nav a.nav-report-btn[aria-current="page"] {
-  background-color: #ffffff;
-  color: #c2410c;
-  border-color: #ea580c;
+  background-color: var(--white);
+  color: var(--scarlet-red);
 }
 
 /* ==========================================================================
-   2. Hero Section (Matches Wireframe Pages 1, 2, 4)
+   2. Hero Section (Textured Moving Egyptian & Stone Blue Gradient)
    ========================================================================== */
 .hero {
   position: relative;
-  background-color: var(--deep-blue); /* Fallback color while image loads */
+  overflow: hidden;
+  background-color: var(--egyptian-deep);
   background-image:
-    linear-gradient(rgba(20, 41, 30, 0.72), rgba(20, 41, 30, 0.78)),
-    url("images/building.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+
+    linear-gradient(125deg, #512f0e 0%, #101b75 50%, #6d4613 100%);
   color: var(--white);
   text-align: center;
-  padding: 5rem 1.25rem;
-}
-
-.hero--subpage {
-  padding: 3.5rem 1.25rem;
-}
-
-.hero-content {
-  max-width: 720px;
-  margin: 0 auto;
+  padding: 5.25rem 1.5rem;
 }
 
 .hero h1 {
-  font-size: 2.5rem;
+  font-family: "Ubuntu", sans-serif;
+  font-size: 2.85rem;
   font-weight: 800;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+}
+
+.hero-brand-highlight {
+  display: inline-block;
+  color: #c1552d; /* Warm amber-gold highlight that complements your logo */
+  position: relative;
+
+}
+
+
+
+/* Tactile noise/grain overlay */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keeps text and buttons clickable above the texture layer */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.hero--subpage {
+  padding: 3.5rem 1.5rem;
+}
+
+@keyframes heroGradientFlow {
+  0% {
+    background-position: 0% 30%;
+  }
+  50% {
+    background-position: 100% 70%;
+  }
+  100% {
+    background-position: 20% 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+}
+
+.hero h1 {
+  font-size: 2.65rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   margin-bottom: 0.75rem;
 }
 
 .hero-subtitle {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #dbeafe;
-  letter-spacing: 0.01em;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #dbe6f6;
 }
 
 .hero-actions {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  margin: 1.5rem 0 1rem;
+  gap: 0.9rem;
+  margin: 1.75rem 0 1.25rem;
   flex-wrap: wrap;
 }
 
@@ -235,133 +284,135 @@ html {
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.75rem;
-  border-radius: 8px;
-  font-weight: 700;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  border: 2px solid transparent;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  border: 1.5px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
 }
 
 .btn-primary {
-  background-color: var(--white);
-  color: var(--deep-blue);
+  background-color: var(--scarlet-red);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(217, 38, 38, 0.3);
 }
 
 .btn-primary:hover {
-  background-color: #eff6ff;
+  background-color: var(--scarlet-hover);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background-color: transparent;
+  background-color: rgba(255, 255, 255, 0.12);
   color: var(--white);
-  border-color: var(--white);
+  border-color: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(4px);
 }
 
 .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: var(--white);
+  color: var(--egyptian-deep);
+  border-color: var(--white);
 }
 
 .btn-submit {
-  background-color: var(--deep-blue);
+  background-color: var(--scarlet-red);
   color: var(--white);
 }
 
 .btn-submit:hover {
-  background-color: var(--deep-blue-dark);
+  background-color: var(--scarlet-hover);
 }
 
 .hero-help-text {
   font-size: 0.9rem;
-  color: #e0e7ff;
-  margin-top: 0.5rem;
+  color: rgba(244, 247, 251, 0.88);
 }
 
 .hero-help-link {
   color: var(--white);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .hero-help-link:hover {
-  color: #93c5fd;
+  color: #fca5a5;
 }
 
 /* ==========================================================================
-   3. Main Sections & Category Filter Bar (Matches Wireframes)
+   3. Main Sections & Stone Blue Category Tabs
    ========================================================================== */
 main {
   flex: 1;
-  padding: 2.25rem 0 3rem;
+  padding: 2.75rem 0 3.5rem;
 }
 
 .section-block {
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
 .section-heading {
-  font-size: 1.15rem;
-  font-weight: 800;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--deep-blue);
-  margin-bottom: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--stone-blue);
+  margin-bottom: 1.15rem;
 }
 
-/* Hide radio inputs visually while keeping keyboard accessibility */
+#tutorial-heading {
+  scroll-margin-top: 96px;
+}
+
 .filter-radio {
   position: absolute;
   opacity: 0;
   pointer-events: none;
 }
 
-/* Category Navigation Boxes (Wireframe Page 2 & Page 4) */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.9rem;
+  gap: 0.75rem;
   margin-bottom: 2.25rem;
 }
 
 .category-tab {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 76px;
-  padding: 0.85rem 0.75rem;
-  background-color: var(--white);
-  border: 2px solid var(--border-gray);
-  border-radius: var(--radius-md);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--text-dark);
-  text-align: center;
+  min-height: 48px;
+  padding: 0.6rem 0.75rem;
+  background-color: var(--stone-tint);
+  border: 1px solid var(--stone-border);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink-dark);
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .category-tab:hover {
-  border-color: var(--sky-blue);
-  color: var(--deep-blue);
+  border-color: var(--egyptian-blue);
+  color: var(--egyptian-blue);
 }
 
-/* Active Category Tab Highlighting (Pure CSS) */
 #cat-all:checked ~ .category-grid label[for="cat-all"],
 #cat-ids:checked ~ .category-grid label[for="cat-ids"],
 #cat-wallets:checked ~ .category-grid label[for="cat-wallets"],
 #cat-electronics:checked ~ .category-grid label[for="cat-electronics"],
 #cat-bags:checked ~ .category-grid label[for="cat-bags"],
 #cat-keys:checked ~ .category-grid label[for="cat-keys"] {
-  background-color: var(--deep-blue);
-  border-color: var(--deep-blue);
+  background-color: var(--egyptian-blue);
+  border-color: var(--egyptian-blue);
   color: var(--white);
 }
 
 /* ==========================================================================
-   4. Item Card Grid (4 Columns on Desktop, Matches Wireframe)
+   4. Sleek Item Cards (Fixes Oversized Thumbnail Proportions)
    ========================================================================== */
 .items-grid {
   display: grid;
@@ -371,39 +422,42 @@ main {
 
 .item-card {
   background-color: var(--white);
-  border: 1px solid var(--border-gray);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--stone-border);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-subtle);
   display: flex;
   flex-direction: column;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .item-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--stone-blue);
 }
 
 .item-figure {
-  background-color: #e5e7eb;
-  border-bottom: 1px solid var(--border-gray);
+  background-color: var(--stone-tint);
+  border-bottom: 1px solid var(--stone-border);
   aspect-ratio: 16 / 10;
+  width: 100%;
   overflow: hidden;
 }
 
-.item-figure svg,
-.item-figure img {
+.item-figure img,
+.item-figure svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .item-body {
-  padding: 1rem;
+  padding: 1rem 1.15rem 1.2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex: 1;
 }
 
@@ -412,52 +466,53 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
 }
 
 .badge-status {
   display: inline-block;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .badge-lost {
   background-color: #fee2e2;
-  color: #991b1b;
+  color: #b91c1c;
 }
 
 .badge-found {
-  background-color: #dbeafe;
-  color: var(--deep-blue);
+  background-color: var(--stone-tint);
+  color: var(--egyptian-blue);
 }
 
 .badge-category {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--stone-blue);
 }
 
 .item-title {
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 700;
-  color: var(--text-dark);
+  color: var(--ink-dark);
+  line-height: 1.35;
 }
 
 .item-detail {
-  font-size: 0.88rem;
-  color: var(--text-muted);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
 }
 
 .item-detail strong {
-  color: var(--text-dark);
+  color: var(--ink-dark);
+  font-weight: 600;
 }
 
-/* ==========================================================================
-   5. Pure-CSS Category Filtering Logic
-   ========================================================================== */
+/* Pure-CSS Category Filtering */
 #cat-ids:checked ~ .items-grid .item-card:not([data-category="ids"]),
 #cat-wallets:checked ~ .items-grid .item-card:not([data-category="wallets"]),
 #cat-electronics:checked ~ .items-grid .item-card:not([data-category="electronics"]),
@@ -466,73 +521,82 @@ main {
   display: none;
 }
 
-/* End Marker at Bottom of Listings (Matches Wireframe Pages 3 & 5) */
 .listings-end {
   text-align: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--stone-blue);
   margin-top: 2.5rem;
-  padding-top: 1rem;
 }
 
 /* ==========================================================================
-   6. Help Page & Contact Page Cards / Forms / Tables
+   5. Tutorial Cards, Guidelines & Reporting Form
    ========================================================================== */
-.content-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-.panel-card {
-  background-color: var(--white);
-  border: 1px solid var(--border-gray);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.panel-card h2 {
-  font-size: 1.25rem;
-  color: var(--deep-blue);
-  margin-bottom: 0.75rem;
-}
-
-.panel-card h3 {
-  font-size: 1.05rem;
-  color: var(--text-dark);
-  margin: 1rem 0 0.4rem;
-}
-
-.step-list {
-  padding-left: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
 .tutorial-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
 
+.content-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.panel-card {
+  background-color: var(--white);
+  border: 1px solid var(--stone-border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.panel-card h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--egyptian-deep);
+  margin-bottom: 0.85rem;
+}
+
+.tutorial-grid .panel-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin: 0.55rem 0 0.45rem;
+}
+
+.panel-card p,
+.step-list li {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.panel-card strong {
+  color: var(--ink-dark);
+}
+
 .tutorial-step-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background-color: var(--deep-blue);
+  background-color: var(--scarlet-red);
   color: var(--white);
-  font-weight: 800;
-  font-size: 0.9rem;
-  margin-bottom: 0.65rem;
+  font-weight: 700;
+  font-size: 0.85rem;
 }
 
-/* Form Controls */
+.step-list {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Form Elements */
 .form-group {
   margin-bottom: 1rem;
 }
@@ -540,122 +604,66 @@ main {
 .form-group label {
   display: block;
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   margin-bottom: 0.35rem;
-  color: var(--text-dark);
+  color: var(--ink-dark);
 }
 
 .form-control {
   width: 100%;
   padding: 0.65rem 0.8rem;
-  border: 1px solid var(--border-gray);
-  border-radius: 8px;
+  border: 1px solid var(--stone-border);
+  border-radius: var(--radius-sm);
   font: inherit;
-  font-size: 0.95rem;
-  background-color: var(--white);
+  font-size: 0.92rem;
+  background-color: var(--stone-canvas);
+  color: var(--ink-dark);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .form-control:focus {
-  border-color: var(--deep-blue);
+  background-color: var(--white);
+  border-color: var(--egyptian-blue);
 }
 
 .form-notice {
-  background-color: var(--sky-blue-light);
-  border-left: 4px solid var(--deep-blue);
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  font-size: 0.88rem;
-  color: var(--text-dark);
+  background-color: var(--stone-tint);
+  border-left: 3px solid var(--scarlet-red);
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  font-size: 0.86rem;
+  color: var(--ink-dark);
   margin-bottom: 1.25rem;
 }
 
-/* Contact Table */
-.table-wrap {
-  overflow-x: auto;
-  margin-top: 0.75rem;
-}
-
-.contact-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-}
-
-.contact-table th,
-.contact-table td {
-  text-align: left;
-  padding: 0.75rem;
-  border-bottom: 1px solid var(--border-gray);
-}
-
-.contact-table th {
-  background-color: var(--light-gray);
-  color: var(--deep-blue);
-  font-weight: 700;
-}
-
 /* ==========================================================================
-   7. Site Footer
+   6. Footer
    ========================================================================== */
 .site-footer {
-  background-color: var(--white);
-  border-top: 1px solid var(--border-gray);
-  padding: 1.5rem 1.25rem;
+  background-color: var(--stone-tint);
+  border-top: 1px solid var(--stone-border);
+  padding: 1.85rem 1.5rem;
   text-align: center;
-  font-size: 0.88rem;
-  color: var(--text-muted);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
 }
 
 .footer-links {
   display: flex;
   justify-content: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
   font-weight: 600;
-  color: var(--deep-blue);
+  color: var(--egyptian-deep);
 }
 
 .footer-links a:hover {
-  text-decoration: underline;
-}
-
-.btn-accent {
-  background-color: var(--sky-blue);
-  color: var(--white);
-  border-color: var(--sky-blue);
-}
-
-.btn-accent:hover {
-  background-color: #2563eb;
-  border-color: #2563eb;
-}
-
-/* Blue Report CTA Button in Header */
-.main-nav a.nav-report-btn {
-  background-color: var(--deep-blue);
-  color: var(--white);
-  padding: 0.5rem 1.15rem;
-  border-radius: 8px;
-  font-weight: 700;
-  margin-left: 0.35rem;
-  border: 2px solid var(--deep-blue);
-}
-
-.main-nav a.nav-report-btn:hover {
-  background-color: var(--deep-blue-dark);
-  border-color: var(--deep-blue-dark);
-  color: var(--white);
-}
-
-.main-nav a.nav-report-btn[aria-current="page"] {
-  background-color: var(--sky-blue-light);
-  color: var(--deep-blue);
-  border-color: var(--deep-blue);
+  color: var(--scarlet-red);
 }
 
 /* ==========================================================================
-   8. Responsive Breakpoints (Tablet 768px & Mobile 375px)
+   7. Responsive Breakpoints (Tablet 768px & Mobile 375px)
    ========================================================================== */
 @media (max-width: 1024px) {
   .category-grid {
@@ -680,10 +688,11 @@ main {
   .main-nav ul {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 1rem;
   }
 
   .hero h1 {
-    font-size: 1.9rem;
+    font-size: 2rem;
   }
 
   .content-grid-2 {
@@ -706,5 +715,255 @@ main {
 
   .hero-actions .btn {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Page-Load Entrance Animations (Pure CSS — Zero JavaScript)
+   ========================================================================== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 1. Hero Content Entrance */
+.hero-content h1 {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-content .hero-subtitle,
+.hero-content .hero-actions {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-content .hero-help-text {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+/* 2. Main Sections, Category Tabs & Panels */
+.section-heading {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.category-grid,
+.panel-card {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* 3. Staggered Item Cards */
+.items-grid .item-card {
+  animation: fadeInScale 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.items-grid .item-card:nth-child(1) { animation-delay: 0.18s; }
+.items-grid .item-card:nth-child(2) { animation-delay: 0.25s; }
+.items-grid .item-card:nth-child(3) { animation-delay: 0.32s; }
+.items-grid .item-card:nth-child(4) { animation-delay: 0.39s; }
+.items-grid .item-card:nth-child(n+5) { animation-delay: 0.45s; }
+
+/* 4. Staggered Tutorial Step Cards */
+.tutorial-grid .panel-card:nth-child(1) { animation-delay: 0.2s; }
+.tutorial-grid .panel-card:nth-child(2) { animation-delay: 0.3s; }
+.tutorial-grid .panel-card:nth-child(3) { animation-delay: 0.4s; }
+
+/* 5. Accessibility: Disable motion if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-content h1,
+  .hero-content .hero-subtitle,
+  .hero-content .hero-actions,
+  .hero-content .hero-help-text,
+  .section-heading,
+  .category-grid,
+  .panel-card,
+  .items-grid .item-card {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Scroll-Triggered & Page-Load Animations (100% Pure CSS — Zero JavaScript)
+   ========================================================================== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollRevealCard {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 1. Above-the-Fold Hero Content (Animates immediately on page load) */
+.hero-content h1 {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-content .hero-subtitle,
+.hero-content .hero-actions {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-content .hero-help-text {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+/* 2. Below-the-Fold Sections & Cards (Plays as you scroll down into view) */
+.section-heading,
+.category-grid,
+.items-grid .item-card,
+.tutorial-grid .panel-card,
+.content-grid-2 .panel-card {
+  animation: scrollRevealCard linear both;
+  animation-timeline: view();
+  animation-range: entry 5% cover 28%;
+}
+
+/* Subtle stagger across columns as rows enter the viewport */
+.items-grid .item-card:nth-child(4n + 2),
+.tutorial-grid .panel-card:nth-child(2),
+.content-grid-2 .panel-card:nth-child(2) {
+  animation-range: entry 10% cover 33%;
+}
+
+.items-grid .item-card:nth-child(4n + 3),
+.tutorial-grid .panel-card:nth-child(3) {
+  animation-range: entry 15% cover 38%;
+}
+
+.items-grid .item-card:nth-child(4n + 4) {
+  animation-range: entry 20% cover 42%;
+}
+
+/* 3. Accessibility: Disable motion if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-content h1,
+  .hero-content .hero-subtitle,
+  .hero-content .hero-actions,
+  .hero-content .hero-help-text,
+  .section-heading,
+  .category-grid,
+  .items-grid .item-card,
+  .tutorial-grid .panel-card,
+  .content-grid-2 .panel-card {
+    animation: none;
+  }
+}
+
+/* Hide SVG icons on desktop so text labels show cleanly */
+.nav-icon {
+  display: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* ==========================================================================
+   Mobile Navigation: Pure CSS SVG Icons (Zero HTML Changes, Zero Emojis)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    padding: 0.85rem 0;
+  }
+
+  .main-nav ul {
+    justify-content: center;
+    gap: 1.15rem;
+  }
+
+  /* Hide the text labels visually while keeping accessible link targets */
+  .main-nav a {
+    font-size: 0;
+    line-height: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 10px;
+    border-bottom: none;
+  }
+
+  .main-nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 -2.5px 0 var(--scarlet-red);
+  }
+
+  .main-nav a.nav-report-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin-left: 0;
+    border-radius: 10px;
+  }
+
+  /* Render crisp vector icons using CSS mask-image */
+  .main-nav a::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  /* 1. Home Icon */
+  .main-nav a[href$="index.html"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9.5 20v-6h5v6'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9.5 20v-6h5v6'/%3E%3C/svg%3E");
+  }
+
+  /* 2. Lost Items Icon (Magnifying Glass + Question Mark) */
+  .main-nav a[href$="lost-items.html"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.2' y2='16.2'/%3E%3Cpath d='M9.5 9.5a1.8 1.8 0 0 1 3.3.9c0 1.2-1.8 1.6-1.8 2.6'/%3E%3Ccircle cx='11' cy='15.2' r='0.7' fill='black' stroke='none'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.2' y2='16.2'/%3E%3Cpath d='M9.5 9.5a1.8 1.8 0 0 1 3.3.9c0 1.2-1.8 1.6-1.8 2.6'/%3E%3Ccircle cx='11' cy='15.2' r='0.7' fill='black' stroke='none'/%3E%3C/svg%3E");
+  }
+
+  /* 3. Found Items Icon (Box with Checkmark) */
+  .main-nav a[href$="found-items.html"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/%3E%3Cpolyline points='9 12 11 14 15 10'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/%3E%3Cpolyline points='9 12 11 14 15 10'/%3E%3C/svg%3E");
+  }
+
+  /* 4. Report Icon (Edit / Compose Pen) */
+  .main-nav a[href$="report-item.html"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
   }
 }
