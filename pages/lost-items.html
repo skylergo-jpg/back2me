@@ -49,6 +49,7 @@
       <input type="radio" name="lost-category" id="cat-electronics" class="filter-radio">
       <input type="radio" name="lost-category" id="cat-bags" class="filter-radio">
       <input type="radio" name="lost-category" id="cat-keys" class="filter-radio">
+      <input type="radio" name="lost-category" id="cat-others" class="filter-radio">
 
       <!-- Category Navigation Boxes -->
       <div class="category-grid" role="group" aria-label="Filter lost items by category">
@@ -58,6 +59,7 @@
         <label for="cat-electronics" class="category-tab" tabindex="0">Electronics</label>
         <label for="cat-bags" class="category-tab" tabindex="0">Bags</label>
         <label for="cat-keys" class="category-tab" tabindex="0">Keys</label>
+        <label for="cat-others" class="category-tab" tabindex="0">Others</label>
       </div>
 
       <!-- Bottom Section – Lost Items -->
@@ -231,7 +233,34 @@
             <p class="item-detail"><strong>Location Lost:</strong> Registrar Waiting Shed</p>
           </div>
         </article>
+
+<!-- Lost Item: Others -->
+<article class="item-card" data-category="others">
+  <figure class="item-figure">
+    <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sample folded dark red umbrella with curved handle">
+      <rect width="320" height="200" fill="#e4ebf5"/>
+      <!-- Umbrella Canopy -->
+      <polygon points="75,92 225,74 225,112" fill="#c45822"/>
+      <!-- Shaft & Tip -->
+      <line x1="62" y1="93" x2="252" y2="93" stroke="#0b226b" stroke-width="5" stroke-linecap="round"/>
+      <!-- Curved Handle -->
+      <path d="M252 93 C268 93, 268 116, 252 116" fill="none" stroke="#0b226b" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </figure>
+  <div class="item-body">
+    <div class="item-meta-top">
+      <span class="badge-status badge-lost">Lost</span>
+      <span class="badge-category">Others</span>
+    </div>
+    <h3 class="item-title">Foldable Rust-Red Umbrella</h3>
+    <p class="item-detail"><strong>Date Lost:</strong> December 10, 2026</p>
+    <p class="item-detail"><strong>Location Lost:</strong> Kinaadman Building</p>
+  </div>
+</article>
       </div>
+
+
+
 
       <!-- Footer Indicator at Bottom of Listings -->
       <p class="listings-end">End</p>
