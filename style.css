@@ -7,7 +7,7 @@
 @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Bebas+Neue&family=Cinzel:wght@400..900&family=Finger+Paint&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Fredericka+the+Great&family=Graduate&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Michroma&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Pacifico&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 :root {
-  --egyptian-blue: #1034a6;
+  --egyptian-blue: #1056a6;
   --egyptian-deep: #0b226b;
   --stone-blue: #5b7db1;
   --stone-tint: #e4ebf5;
@@ -85,8 +85,8 @@ label:focus-visible {
   /* Translucent Egyptian Blue liquid glass */
   background: linear-gradient(
     180deg,
-    rgba(11, 93, 107, 0.82) 0%,
-    rgba(16, 16, 166, 0.72) 100%
+    #07184bd1 0%,
+    rgba(21, 79, 145, 0.72) 100%
   );
   backdrop-filter: blur(16px) saturate(165%);
   -webkit-backdrop-filter: blur(16px) saturate(165%);
@@ -185,7 +185,7 @@ label:focus-visible {
   background-color: var(--egyptian-deep);
   background-image:
 
-    linear-gradient(125deg, #512f0e 0%, #101b75 50%, #6d4613 100%);
+    linear-gradient(125deg, #512f0e 0%,     rgba(21, 79, 145, 0.72) 50%, #6d4613 100%);
   color: var(--white);
   text-align: center;
   padding: 5.25rem 1.5rem;
@@ -887,48 +887,122 @@ main {
   height: 22px;
 }
 
-/* ==========================================================================
-   Mobile Navigation: Pure CSS SVG Icons (Zero HTML Changes, Zero Emojis)
-   ========================================================================== */
 @media (max-width: 768px) {
+/* Reset transform/backdrop-filter so fixed .main-nav anchors to the screen bottom, not the header */
+  .site-header,
+  .site-header.header-glass,
+  .site-header.header-hidden {
+    position: relative;
+    transform: none !important;
+    opacity: 1 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
   .header-inner {
-    flex-direction: column;
-    padding: 0.85rem 0;
+    justify-content: center;
+    min-height: 64px;
+    padding: 0.75rem 0;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .content-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  body {
+    padding-bottom: 5.5rem;
+  }
+
+  /* Floating Bottom Dock Panel */
+  .main-nav {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 1.1rem !important;
+    left: 50%;
+    transform: translate(-50%, 0);
+    z-index: 999;
+    width: min(92vw, 360px);
+    /* Rich, translucent dark Egyptian Blue glass */
+    background: linear-gradient(
+      180deg,
+      #07184bd1 0%,
+      rgba(21, 79, 145, 0.72) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    /* Specular glass rim & deep ambient shadow */
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 20px;
+    padding: 0.55rem 0.75rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      0 14px 32px rgba(9, 27, 84, 0.38),
+      0 4px 12px rgba(0, 0, 0, 0.22);
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s ease;
+  }
+
+  /* Slides down off-screen when scrolling down */
+  .main-nav.nav-hidden {
+    transform: translate(-50%, calc(100% + 2rem));
+    opacity: 0;
+    pointer-events: none;
   }
 
   .main-nav ul {
-    justify-content: center;
-    gap: 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
   }
 
-  /* Hide the text labels visually while keeping accessible link targets */
+  /* Square icon boxes inside the bottom dock */
   .main-nav a {
     font-size: 0;
     line-height: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 48px;
     padding: 0;
-    border-radius: 10px;
-    border-bottom: none;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--white);
+    transition: background-color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
   }
 
   .main-nav a[aria-current="page"] {
-    background-color: rgba(255, 255, 255, 0.14);
-    box-shadow: inset 0 -2.5px 0 var(--scarlet-red);
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 -3px 0 var(--scarlet-red);
   }
 
   .main-nav a.nav-report-btn {
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 48px;
     padding: 0;
     margin-left: 0;
-    border-radius: 10px;
+    border-radius: 12px;
+    background-color: var(--scarlet-red);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--white);
   }
 
-  /* Render crisp vector icons using CSS mask-image */
+  .main-nav a.nav-report-btn[aria-current="page"] {
+    background-color: var(--white);
+    color: var(--scarlet-red);
+    border-color: var(--scarlet-red);
+  }
+
+  /* Pure CSS SVG Icons via mask-image */
   .main-nav a::before {
     content: "";
     display: block;
@@ -943,25 +1017,25 @@ main {
     mask-size: contain;
   }
 
-  /* 1. Home Icon */
+  /* Home */
   .main-nav a[href$="index.html"]::before {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9.5 20v-6h5v6'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5L12 3l9 7.5'/%3E%3Cpath d='M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5'/%3E%3Cpath d='M9.5 20v-6h5v6'/%3E%3C/svg%3E");
   }
 
-  /* 2. Lost Items Icon (Magnifying Glass + Question Mark) */
+  /* Lost Items */
   .main-nav a[href$="lost-items.html"]::before {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.2' y2='16.2'/%3E%3Cpath d='M9.5 9.5a1.8 1.8 0 0 1 3.3.9c0 1.2-1.8 1.6-1.8 2.6'/%3E%3Ccircle cx='11' cy='15.2' r='0.7' fill='black' stroke='none'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='20' y1='20' x2='16.2' y2='16.2'/%3E%3Cpath d='M9.5 9.5a1.8 1.8 0 0 1 3.3.9c0 1.2-1.8 1.6-1.8 2.6'/%3E%3Ccircle cx='11' cy='15.2' r='0.7' fill='black' stroke='none'/%3E%3C/svg%3E");
   }
 
-  /* 3. Found Items Icon (Box with Checkmark) */
+  /* Found Items */
   .main-nav a[href$="found-items.html"]::before {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/%3E%3Cpolyline points='9 12 11 14 15 10'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z'/%3E%3Cpolyline points='9 12 11 14 15 10'/%3E%3C/svg%3E");
   }
 
-  /* 4. Report Icon (Edit / Compose Pen) */
+  /* Report */
   .main-nav a[href$="report-item.html"]::before {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
