@@ -40,8 +40,8 @@ Lost and found announcements across campus are often scattered across informal g
 ### Option 2: Run Locally from Source Code
 1. **Download or Clone the Repository:**
    ```bash
-   git clone (https://github.com/skylergo-jpg/back2me)
-
+   git clone https://github.com/skylergo-jpg/back2me.git
+   
 ## Live Url
 https://skylergo-jpg.github.io/back2me/
 
