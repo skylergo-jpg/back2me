@@ -47,7 +47,7 @@ https://skylergo-jpg.github.io/back2me/
 
 ## References and Acknowledgment
 
-#Learning Resources and Tools 
+##Learning Resources and Tools 
 
 The Odin Project: HTML and CSS Foundations coursework—primary reference for semantic HTML5, Flexbox, and CSS Grid. (https://www.theodinproject.com/) 
 
@@ -61,14 +61,14 @@ Browser DevTools & GitHub Pages: Used for responsive testing (375px, 768px, 1280
 
  
 
-#Content and Media Sources 
+##Content and Media Sources 
 
 Typography & Branding: Google Fonts (Ubuntu, Montserrat, Fraunces under SIL Open Font License); the Back2Me logo (assets/images/logowhite.png), navigation icons, and inline SVG illustrations were created by the group. 
 Sample Content Disclaimer: All item listings, dates, locations, and contact emails are hypothetical sample data created by the group for ITE 10 demonstration; no official Caraga State University records or real personal details were used.  
 
  
 
-#AI Assistance Acknowledgment 
+##AI Assistance Acknowledgment 
 
 AI was used to assist with structuring the documentation, drafting boilerplate templates, troubleshooting pure-CSS filtering and mobile layout styles, and checking HTML/CSS accessibility.  
 All code, design choices, tests, and documentation were reviewed, edited, tested, and verified by the group members. 
