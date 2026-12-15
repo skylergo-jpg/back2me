@@ -25,7 +25,7 @@ Lost and found announcements across campus are often scattered across informal g
 
 **Back2Me** addresses this need by:
 1. **Centralizing Listings:** Organizing recently found items and reported lost items into clean visual cards with illustrations, dates, and campus locations.
-2. **Enabling Pure-CSS Category Filtering:** Allowing users to filter items by category (**All**, **IDs**, **Wallets**, **Electronics**, **Bags**, and **Keys**) without JavaScript or page reloads.
+2. **Enabling Pure-CSS Category Filtering:** Allowing users to filter items by category (**All**, **IDs**, **Wallets**, **Electronics**, **Bags**, **Keys**, and **Others**).
 3. **Clarifying Campus Procedures:** Providing clear, step-by-step guides on how to report a missing item, turn in a found item, and verify ownership with a valid school ID to prevent false claims.
 4. **Demonstrating an Accessible Reporting Interface:** Offering a structured item-reporting form layout with client-side HTML5 validation and privacy guidelines.
 
