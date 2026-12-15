@@ -1,4 +1,4 @@
-# Back2Me: A Web-Based Lost and Found Information Hub for the CSU Community
+# Back2Me: A Web-Based Lost and Found Information Hub 
 
 *Lost it? Give it Back2Me.*
 
